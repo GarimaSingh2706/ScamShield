@@ -1,0 +1,146 @@
+@use 'theme' as *;
+
+.scan-details {
+  max-width: 800px;
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    color: $color-text-secondary;
+    margin-bottom: $space-2;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    margin-bottom: $space-2;
+    flex-wrap: wrap;
+
+    @media (max-width: $bp-sm) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: $space-1;
+    }
+  }
+
+  &__meta-item {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+  }
+
+  &__meta-label {
+    display: block;
+    font-size: $fs-xs;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__meta-value {
+    display: block;
+    font-size: $fs-sm;
+    color: $color-text-primary;
+    font-weight: $fw-medium;
+  }
+
+  &__meta-id {
+    font-family: $font-mono;
+    font-size: $fs-xs;
+    color: $color-text-secondary;
+  }
+
+  &__score-card {
+    text-align: center;
+    margin-bottom: $space-2;
+  }
+
+  &__section-title {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    font-size: $fs-lg;
+    font-weight: $fw-semibold;
+    margin-bottom: $space-2;
+  }
+
+  &__count {
+    font-size: $fs-xs;
+    background: $color-primary-soft;
+    color: $color-primary;
+    padding: 2px 8px;
+    border-radius: $radius-full;
+    font-weight: $fw-semibold;
+  }
+
+  &__demo-label {
+    font-size: $fs-xs;
+    color: $color-warning;
+    margin-top: $space-1;
+  }
+
+  &__findings {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__no-findings {
+    color: $color-text-secondary;
+    font-size: $fs-sm;
+  }
+
+  &__recommendation {
+    margin-bottom: $space-2;
+    background: $color-primary-soft;
+    border-color: $color-primary-muted;
+  }
+
+  &__rec-header {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    margin-bottom: $space-1;
+  }
+
+  &__rec-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius-sm;
+    background: $color-primary;
+    color: $color-bg;
+  }
+
+  &__rec-text {
+    font-size: $fs-sm;
+    color: $color-text-secondary;
+    line-height: $lh-body;
+  }
+
+  &__actions {
+    display: flex;
+    gap: $space-1;
+    margin-top: $space-3;
+    flex-wrap: wrap;
+  }
+
+  &__error-actions {
+    display: flex;
+    gap: $space-1;
+    justify-content: center;
+    margin-top: $space-2;
+    flex-wrap: wrap;
+  }
+}

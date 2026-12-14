@@ -1,0 +1,44 @@
+@use 'theme' as *;
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: $color-bg;
+
+  &__sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: $sidebar-width;
+    z-index: $z-sidebar;
+
+    @media (max-width: $bp-lg) {
+      display: none;
+    }
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+    padding: $space-4 $space-5;
+    margin-left: $sidebar-width;
+
+    @media (max-width: $bp-lg) {
+      margin-left: 0;
+      padding: $space-3 $space-2 calc(#{$mobile-nav-height} + #{$space-3});
+    }
+
+    @media (max-width: $bp-sm) {
+      padding: $space-2 $space-1 calc(#{$mobile-nav-height} + #{$space-2});
+    }
+  }
+
+  &__mobile-nav {
+    display: none;
+
+    @media (max-width: $bp-lg) {
+      display: flex;
+    }
+  }
+}

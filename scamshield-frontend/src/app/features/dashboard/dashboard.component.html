@@ -1,0 +1,125 @@
+<app-page-header
+  title="Stay alert, stay protected"
+  subtitle="Detect warning signs in suspicious messages and URLs before you act."
+>
+  <a routerLink="/scan" class="btn btn-primary">
+    <app-icon [data]="scanSearchIcon" aria-hidden="true" />
+    Scan something suspicious
+  </a>
+</app-page-header>
+
+<!-- Stats grid -->
+@if (loading()) {
+  <div class="stats-grid">
+    @for (i of [1, 2, 3, 4]; track i) {
+      <div class="stat-card card">
+        <div class="stat-card__skeleton skeleton"></div>
+        <div class="stat-card__skeleton skeleton"></div>
+      </div>
+    }
+  </div>
+} @else if (error()) {
+  <app-error-state
+    title="Couldn't load your statistics"
+    [message]="errorMessage()"
+    [showRetry]="true"
+    (onRetry)="loadStats()"
+  />
+} @else {
+  @if (stats(); as s) {
+    <div class="stats-grid">
+      @for (card of statCards(); track card.label) {
+        <div class="stat-card card" [style.--stat-color]="card.color">
+          <div class="stat-card__icon">
+            <app-icon [data]="card.icon" aria-hidden="true" />
+          </div>
+          <div class="stat-card__body">
+            <span class="stat-card__value">{{ card.value }}</span>
+            <span class="stat-card__label">{{ card.label }}</span>
+          </div>
+        </div>
+      }
+    </div>
+  }
+}
+
+<!-- Quick scan CTA + recent activity -->
+<div class="dashboard-grid">
+  <!-- Quick scan card -->
+  <section class="quick-scan card">
+    <div class="quick-scan__icon">
+      <app-icon [data]="scanSearchIcon" aria-hidden="true" />
+    </div>
+    <h3 class="quick-scan__title">Quick scan</h3>
+    <p class="quick-scan__desc">
+      Paste a suspicious message or URL to get an instant risk assessment with clear,
+      plain-language explanations.
+    </p>
+    <a routerLink="/scan" class="btn btn-primary quick-scan__btn">
+      Start scanning
+      <app-icon [data]="arrowRightIcon" aria-hidden="true" />
+    </a>
+  </section>
+
+  <!-- Safety tip -->
+  <section class="safety-tip card">
+    <div class="safety-tip__header">
+      <div class="safety-tip__icon">
+        <app-icon [data]="lightbulbIcon" aria-hidden="true" />
+      </div>
+      <h3 class="safety-tip__title">Safety tip of the day</h3>
+    </div>
+    <p class="safety-tip__text">{{ safetyTip }}</p>
+    <a routerLink="/safety-guide" class="safety-tip__link">
+      Read the full safety guide
+      <app-icon [data]="arrowRightIcon" aria-hidden="true" />
+    </a>
+  </section>
+</div>
+
+<!-- Recent scans -->
+<section class="recent-scans">
+  <div class="recent-scans__header">
+    <h3 class="recent-scans__title">
+      <app-icon [data]="clockIcon" aria-hidden="true" />
+      Recent scans
+    </h3>
+    <a routerLink="/history" class="recent-scans__link">
+      View all
+      <app-icon [data]="arrowRightIcon" aria-hidden="true" />
+    </a>
+  </div>
+
+  @if (loading()) {
+    <div class="card">
+      <app-loading-state message="Loading recent scans…" />
+    </div>
+  } @else if (error()) {
+    <div class="card">
+      <app-empty-state
+        title="No recent scans to display"
+        description="Statistics will appear here once you start scanning."
+      />
+    </div>
+  } @else if (recentScans().length === 0) {
+    <div class="card">
+      <app-empty-state
+        title="No scans yet"
+        description="Run your first scan to see results and statistics here."
+      >
+        <a routerLink="/scan" class="btn btn-primary" style="margin-top: 1rem;">
+          <app-icon [data]="scanSearchIcon" aria-hidden="true" />
+          Start your first scan
+        </a>
+      </app-empty-state>
+    </div>
+  } @else {
+    <app-scan-history-table [scans]="recentScans()" />
+  }
+</section>
+
+<!-- Disclaimer -->
+<app-disclaimer>
+  ScamShield provides risk indicators based on heuristic pattern analysis, not a definitive security verdict.
+  A low-risk result does not prove that a message or URL is safe. Always verify through official channels.
+</app-disclaimer>

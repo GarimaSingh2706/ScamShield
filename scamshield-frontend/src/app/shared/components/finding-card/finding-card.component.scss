@@ -1,0 +1,107 @@
+@use 'theme' as *;
+
+.finding {
+  display: flex;
+  gap: $space-2;
+  padding: $space-2;
+  border-radius: $radius-md;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-left: 3px solid $color-border;
+  transition: border-color $transition-fast, background $transition-fast;
+
+  &:hover {
+    background: $color-surface-hover;
+  }
+
+  &--high {
+    border-left-color: $risk-high;
+  }
+  &--medium {
+    border-left-color: $risk-medium;
+  }
+  &--low {
+    border-left-color: $risk-low;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius-sm;
+
+    .finding--high & {
+      background: $color-danger-soft;
+      color: $color-danger;
+    }
+    .finding--medium & {
+      background: $color-warning-soft;
+      color: $color-warning;
+    }
+    .finding--low & {
+      background: $color-teal-soft;
+      color: $color-teal;
+    }
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $space-1;
+    margin-bottom: 4px;
+  }
+
+  &__title {
+    font-size: $fs-sm;
+    font-weight: $fw-semibold;
+    color: $color-text-primary;
+    margin: 0;
+  }
+
+  &__severity {
+    flex-shrink: 0;
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    padding: 2px 8px;
+    border-radius: $radius-full;
+    letter-spacing: 0.04em;
+
+    &--high {
+      background: $color-danger-soft;
+      color: $color-danger;
+    }
+    &--medium {
+      background: $color-warning-soft;
+      color: $color-warning;
+    }
+    &--low {
+      background: $color-teal-soft;
+      color: $color-teal;
+    }
+  }
+
+  &__desc {
+    font-size: $fs-sm;
+    color: $color-text-secondary;
+    line-height: $lh-body;
+    margin-bottom: $space-1;
+  }
+
+  &__code {
+    font-size: $fs-xs;
+    color: $color-text-muted;
+    font-family: $font-mono;
+    background: $color-bg;
+    padding: 2px 6px;
+    border-radius: $radius-sm;
+  }
+}

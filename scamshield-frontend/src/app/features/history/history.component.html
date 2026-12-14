@@ -1,0 +1,106 @@
+<app-page-header
+  title="Scan history"
+  subtitle="Review your past scans and their risk assessments."
+/>
+
+<!-- Filters -->
+<div class="history-filters card">
+  <div class="history-filters__search">
+    <app-icon [data]="searchIcon" class="history-filters__search-icon" aria-hidden="true" />
+    <input
+      type="text"
+      class="history-filters__input"
+      placeholder="Search by summary, type, or risk level…"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="onSearch($event)"
+      aria-label="Search scan history"
+    />
+  </div>
+
+  <div class="history-filters__selects">
+    <div class="history-filters__select-group">
+      <label for="type-filter" class="history-filters__label">Type</label>
+      <select
+        id="type-filter"
+        class="history-filters__select"
+        [ngModel]="typeFilter()"
+        (ngModelChange)="onTypeChange($event)"
+      >
+        <option value="ALL">All types</option>
+        <option value="MESSAGE">Message</option>
+        <option value="URL">URL</option>
+      </select>
+    </div>
+
+    <div class="history-filters__select-group">
+      <label for="risk-filter" class="history-filters__label">Risk</label>
+      <select
+        id="risk-filter"
+        class="history-filters__select"
+        [ngModel]="riskFilter()"
+        (ngModelChange)="onRiskChange($event)"
+      >
+        <option value="ALL">All levels</option>
+        <option value="LOW">Low</option>
+        <option value="MEDIUM">Medium</option>
+        <option value="HIGH">High</option>
+        <option value="VERY_HIGH">Very high</option>
+      </select>
+    </div>
+
+    @if (hasActiveFilters()) {
+      <button class="btn btn-ghost history-filters__clear" (click)="clearFilters()">
+        Clear filters
+      </button>
+    }
+  </div>
+</div>
+
+<!-- Results count -->
+@if (!loading() && !error()) {
+  <p class="history-count">
+    {{ filteredScans().length }} {{ filteredScans().length === 1 ? 'scan' : 'scans' }}
+    @if (hasActiveFilters()) { matching your filters }
+  </p>
+}
+
+<!-- States -->
+@if (loading()) {
+  <div class="card">
+    <app-loading-state message="Loading scan history…" />
+  </div>
+} @else if (error()) {
+  <div class="card">
+    <app-error-state
+      title="Couldn't load scan history"
+      [message]="errorMessage()"
+      [showRetry]="true"
+      (onRetry)="loadHistory()"
+    />
+  </div>
+} @else if (filteredScans().length === 0) {
+  <div class="card">
+    @if (hasActiveFilters()) {
+      <app-empty-state
+        title="No matching scans"
+        description="Try adjusting your search or filters to find what you're looking for."
+      >
+        <button class="btn btn-secondary" style="margin-top: 1rem;" (click)="clearFilters()">
+          Clear filters
+        </button>
+      </app-empty-state>
+    } @else {
+      <app-empty-state
+        title="No scans yet"
+        description="Your scan history will appear here after you run your first scan."
+      >
+        <a routerLink="/scan" class="btn btn-primary" style="margin-top: 1rem;">
+          <app-icon [data]="historyIcon" aria-hidden="true" />
+          Start scanning
+        </a>
+      </app-empty-state>
+    }
+  </div>
+} @else {
+  <app-scan-history-table [scans]="filteredScans()" />
+}

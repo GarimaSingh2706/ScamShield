@@ -1,0 +1,152 @@
+@use 'theme' as *;
+
+.history-table {
+  width: 100%;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  background: $color-surface;
+
+  &__head {
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr 90px 60px 120px 70px 160px 44px;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-1 $space-2;
+    border-bottom: 1px solid $color-border-subtle;
+    transition: background $transition-fast;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:not(.history-table__row--head):hover {
+      background: $color-surface-hover;
+    }
+
+    &--head {
+      background: $color-bg-elevated;
+      font-size: $fs-xs;
+      font-weight: $fw-semibold;
+      color: $color-text-muted;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  &__cell {
+    font-size: $fs-sm;
+    color: $color-text-secondary;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__summary {
+    color: $color-text-primary;
+    font-weight: $fw-medium;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__type {
+    text-align: center;
+
+    &--message,
+    &--url {
+      font-size: $fs-xs;
+      font-weight: $fw-semibold;
+      padding: 2px 8px;
+      border-radius: $radius-full;
+      letter-spacing: 0.03em;
+    }
+    &--message {
+      background: $color-primary-soft;
+      color: $color-primary;
+    }
+    &--url {
+      background: $color-secondary-soft;
+      color: $color-secondary;
+    }
+  }
+
+  &__score {
+    font-weight: $fw-semibold;
+    font-variant-numeric: tabular-nums;
+    color: $color-text-primary;
+  }
+
+  &__cell--findings {
+    text-align: center;
+    color: $color-text-secondary;
+  }
+
+  &__view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-sm;
+    color: $color-text-muted;
+    transition: all $transition-fast;
+
+    &:hover {
+      background: $color-primary-soft;
+      color: $color-primary;
+    }
+  }
+
+  // Mobile responsive: card layout
+  @media (max-width: $bp-md) {
+    &__head {
+      display: none;
+    }
+
+    &__row {
+      grid-template-columns: 1fr;
+      gap: $space-1;
+      padding: $space-2;
+
+      &:not(&--head) {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    &__cell {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      white-space: normal;
+
+      &::before {
+        content: attr(data-label);
+        font-size: $fs-xs;
+        font-weight: $fw-semibold;
+        color: $color-text-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+    }
+
+    &__cell--action {
+      justify-content: flex-end;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    &__summary {
+      white-space: normal;
+    }
+  }
+}

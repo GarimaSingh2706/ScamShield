@@ -1,0 +1,99 @@
+@use 'theme' as *;
+
+.history-filters {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  margin-bottom: $space-2;
+
+  @media (min-width: $bp-md) {
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+  }
+
+  &__search {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  &__search-icon {
+    position: absolute;
+    left: $space-1;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $color-text-muted;
+    pointer-events: none;
+  }
+
+  &__input {
+    width: 100%;
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    color: $color-text-primary;
+    font-size: $fs-sm;
+    padding: $space-1 $space-1 $space-1 $space-3;
+    transition: border-color $transition-fast, box-shadow $transition-fast;
+
+    &::placeholder {
+      color: $color-text-muted;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px $color-primary-soft;
+    }
+  }
+
+  &__selects {
+    display: flex;
+    gap: $space-1;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  &__select-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__label {
+    font-size: $fs-xs;
+    font-weight: $fw-medium;
+    color: $color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__select {
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    color: $color-text-primary;
+    font-size: $fs-sm;
+    padding: 8px 12px;
+    min-height: 40px;
+    cursor: pointer;
+    transition: border-color $transition-fast;
+
+    &:focus {
+      outline: none;
+      border-color: $color-primary;
+      box-shadow: 0 0 0 3px $color-primary-soft;
+    }
+  }
+
+  &__clear {
+    height: 40px;
+  }
+}
+
+.history-count {
+  font-size: $fs-sm;
+  color: $color-text-muted;
+  margin-bottom: $space-2;
+}

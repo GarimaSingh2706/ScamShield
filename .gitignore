@@ -1,0 +1,32 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+**/application-local.properties
+
+# Java / Maven
+**/target/
+**/build/
+*.class
+*.log
+
+# Angular / Node
+**/node_modules/
+**/.angular/
+**/dist/
+.npm/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Bolt metadata
+**/.bolt/

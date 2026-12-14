@@ -1,0 +1,169 @@
+<app-page-header
+  title="Settings"
+  subtitle="Manage your preferences and understand how your data is handled."
+/>
+
+<div class="settings-grid">
+  <!-- Theme preference -->
+  <section class="settings-card card">
+    <div class="settings-card__header">
+      <div class="settings-card__icon settings-card__icon--primary">
+        <app-icon [data]="moonIcon" aria-hidden="true" />
+      </div>
+      <div>
+        <h3 class="settings-card__title">Theme preference</h3>
+        <p class="settings-card__desc">ScamShield uses a dark theme designed for reduced eye strain during security analysis.</p>
+      </div>
+    </div>
+
+    <div class="settings-card__options">
+      <label class="settings-option">
+        <input
+          type="radio"
+          name="theme"
+          value="dark"
+          [checked]="theme() === 'dark'"
+          (change)="setTheme('dark')"
+        />
+        <span class="settings-option__label">
+          <app-icon [data]="moonIcon" aria-hidden="true" />
+          Midnight navy (default)
+        </span>
+      </label>
+      <label class="settings-option">
+        <input
+          type="radio"
+          name="theme"
+          value="dark-contrast"
+          [checked]="theme() === 'dark-contrast'"
+          (change)="setTheme('dark-contrast')"
+        />
+        <span class="settings-option__label">
+          <app-icon [data]="moonIcon" aria-hidden="true" />
+          High contrast dark
+        </span>
+      </label>
+    </div>
+    <p class="settings-card__note">
+      <app-icon [data]="infoIcon" aria-hidden="true" />
+      Theme preference is visual only and does not affect scan results or data handling.
+    </p>
+  </section>
+
+  <!-- Privacy & data retention -->
+  <section class="settings-card card">
+    <div class="settings-card__header">
+      <div class="settings-card__icon settings-card__icon--teal">
+        <app-icon [data]="shieldIcon" aria-hidden="true" />
+      </div>
+      <div>
+        <h3 class="settings-card__title">Privacy and data retention</h3>
+        <p class="settings-card__desc">How ScamShield handles your scan data.</p>
+      </div>
+    </div>
+
+    <ul class="settings-card__list">
+      <li>
+        <app-icon [data]="checkIcon" aria-hidden="true" />
+        Submitted content is never sent to third-party services.
+      </li>
+      <li>
+        <app-icon [data]="checkIcon" aria-hidden="true" />
+        Original message text and full URLs are not stored in browser storage by default.
+      </li>
+      <li>
+        <app-icon [data]="checkIcon" aria-hidden="true" />
+        Scan history stores only safe summaries (hostnames or truncated previews).
+      </li>
+      <li>
+        <app-icon [data]="checkIcon" aria-hidden="true" />
+        No personal data is collected beyond what is needed to display your scan history.
+      </li>
+      <li>
+        <app-icon [data]="checkIcon" aria-hidden="true" />
+        Scan history is stored locally in your browser and is not uploaded to any server in this MVP.
+      </li>
+    </ul>
+  </section>
+
+  <!-- Data management -->
+  <section class="settings-card card">
+    <div class="settings-card__header">
+      <div class="settings-card__icon settings-card__icon--danger">
+        <app-icon [data]="trashIcon" aria-hidden="true" />
+      </div>
+      <div>
+        <h3 class="settings-card__title">Clear scan history</h3>
+        <p class="settings-card__desc">Remove all saved scan records from your browser. This action cannot be undone.</p>
+      </div>
+    </div>
+
+    @if (cleared()) {
+      <div class="settings-card__alert settings-card__alert--success">
+        <app-icon [data]="checkIcon" aria-hidden="true" />
+        Scan history has been cleared.
+      </div>
+    }
+    @if (clearError()) {
+      <div class="settings-card__alert settings-card__alert--error">
+        <app-icon [data]="alertIcon" aria-hidden="true" />
+        Could not clear history. Please try again.
+      </div>
+    }
+
+    <button
+      class="btn btn-danger"
+      (click)="clearHistory()"
+      [disabled]="clearing()"
+    >
+      @if (clearing()) {
+        <span class="settings-card__spinner" aria-hidden="true"></span>
+        Clearing…
+      } @else {
+        <app-icon [data]="trashIcon" aria-hidden="true" />
+        Clear all scan history
+      }
+    </button>
+  </section>
+
+  <!-- App information -->
+  <section class="settings-card card">
+    <div class="settings-card__header">
+      <div class="settings-card__icon settings-card__icon--info">
+        <app-icon [data]="infoIcon" aria-hidden="true" />
+      </div>
+      <div>
+        <h3 class="settings-card__title">About ScamShield</h3>
+        <p class="settings-card__desc">Product and version information.</p>
+      </div>
+    </div>
+
+    <dl class="settings-card__info">
+      <div class="settings-card__info-row">
+        <dt>Version</dt>
+        <dd>{{ appVersion }}</dd>
+      </div>
+      <div class="settings-card__info-row">
+        <dt>Mode</dt>
+        <dd>
+          <span class="settings-card__mode" [class]="'settings-card__mode--' + (isMock ? 'mock' : 'api')">
+            {{ isMock ? 'Demo (mock data)' : 'Connected to API' }}
+          </span>
+        </dd>
+      </div>
+      <div class="settings-card__info-row">
+        <dt>API endpoint</dt>
+        <dd><code>{{ apiBaseUrl }}</code></dd>
+      </div>
+      <div class="settings-card__info-row">
+        <dt>Purpose</dt>
+        <dd>Heuristic risk analysis of suspicious messages and URLs</dd>
+      </div>
+    </dl>
+  </section>
+</div>
+
+<app-disclaimer>
+  ScamShield provides risk indicators, not definitive security verdicts.
+  Always verify suspicious messages and URLs through independent, official channels.
+</app-disclaimer>

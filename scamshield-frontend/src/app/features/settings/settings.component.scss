@@ -1,0 +1,216 @@
+@use 'theme' as *;
+
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-2;
+  margin-bottom: $space-3;
+
+  @media (max-width: $bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  &__header {
+    display: flex;
+    gap: $space-1;
+    align-items: flex-start;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $radius-md;
+
+    &--primary {
+      background: $color-primary-soft;
+      color: $color-primary;
+    }
+    &--teal {
+      background: $color-teal-soft;
+      color: $color-teal;
+    }
+    &--danger {
+      background: $color-danger-soft;
+      color: $color-danger;
+    }
+    &--info {
+      background: $color-primary-soft;
+      color: $color-primary;
+    }
+  }
+
+  &__title {
+    font-size: $fs-base;
+    font-weight: $fw-semibold;
+  }
+
+  &__desc {
+    font-size: $fs-sm;
+    color: $color-text-secondary;
+    line-height: $lh-body;
+    margin-top: 4px;
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+  }
+
+  &__note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: $fs-xs;
+    color: $color-text-muted;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: $space-1;
+      font-size: $fs-sm;
+      color: $color-text-secondary;
+      line-height: $lh-body;
+    }
+
+    lucide-icon {
+      color: $color-teal;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+  }
+
+  &__alert {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-1 $space-2;
+    border-radius: $radius-md;
+    font-size: $fs-sm;
+
+    &--success {
+      background: $color-teal-soft;
+      color: $color-teal;
+    }
+
+    &--error {
+      background: $color-danger-soft;
+      color: $color-danger;
+    }
+  }
+
+  &__spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(248, 113, 113, 0.3);
+    border-top-color: $color-danger;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    margin: 0;
+  }
+
+  &__info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-1;
+    padding-bottom: $space-1;
+    border-bottom: 1px solid $color-border-subtle;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    dt {
+      font-size: $fs-sm;
+      color: $color-text-muted;
+      font-weight: $fw-medium;
+    }
+
+    dd {
+      font-size: $fs-sm;
+      color: $color-text-primary;
+      text-align: right;
+      max-width: 60%;
+      word-break: break-all;
+
+      code {
+        font-family: $font-mono;
+        font-size: $fs-xs;
+        color: $color-text-secondary;
+        background: $color-bg;
+        padding: 2px 6px;
+        border-radius: $radius-sm;
+      }
+    }
+  }
+
+  &__mode {
+    font-size: $fs-xs;
+    font-weight: $fw-semibold;
+    padding: 2px 8px;
+    border-radius: $radius-full;
+
+    &--mock {
+      background: $color-warning-soft;
+      color: $color-warning;
+    }
+
+    &--api {
+      background: $color-teal-soft;
+      color: $color-teal;
+    }
+  }
+}
+
+.settings-option {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+  padding: $space-1 $space-2;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $color-primary-muted;
+    background: $color-surface-hover;
+  }
+
+  input[type="radio"] {
+    accent-color: $color-primary;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: $fs-sm;
+    color: $color-text-primary;
+  }
+}

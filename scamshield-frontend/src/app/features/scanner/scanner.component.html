@@ -1,0 +1,228 @@
+<app-page-header title="Scanner" subtitle="Analyze a suspicious message or URL for common scam warning signs.">
+  <a routerLink="/safety-guide" class="btn btn-ghost">
+    <app-icon [data]="lightbulbIcon" aria-hidden="true" />
+    Safety guide
+  </a>
+</app-page-header>
+
+<!-- Privacy notice -->
+<app-disclaimer>
+  Do not submit passwords, OTPs, bank details, or other sensitive personal information.
+  ScamShield analyzes patterns locally — your content is not sent to any third-party service.
+</app-disclaimer>
+
+<!-- Scan form card -->
+<section class="scan-card card" aria-labelledby="scan-heading">
+  <h2 id="scan-heading" class="scan-card__heading">
+    <app-icon [data]="scanSearchIcon" aria-hidden="true" />
+    Quick scan
+  </h2>
+
+  <!-- Tab switcher -->
+  <div class="scan-tabs" role="tablist" aria-label="Scan type">
+    <button
+      type="button"
+      class="scan-tabs__tab"
+      [class.scan-tabs__tab--active]="activeTab() === 'MESSAGE'"
+      role="tab"
+      [attr.aria-selected]="activeTab() === 'MESSAGE'"
+      (click)="setTab('MESSAGE')"
+    >
+      <app-icon [data]="messageIcon" aria-hidden="true" />
+      Message
+    </button>
+    <button
+      type="button"
+      class="scan-tabs__tab"
+      [class.scan-tabs__tab--active]="activeTab() === 'URL'"
+      role="tab"
+      [attr.aria-selected]="activeTab() === 'URL'"
+      (click)="setTab('URL')"
+    >
+      <app-icon [data]="linkIcon" aria-hidden="true" />
+      URL
+    </button>
+  </div>
+
+  <!-- Form -->
+  <form #scanForm="ngForm" (ngSubmit)="scan(scanForm)" novalidate>
+    <div class="scan-form__field">
+      @if (activeTab() === 'MESSAGE') {
+        <label for="scan-input" class="scan-form__label">
+          Paste the suspicious message
+        </label>
+        <textarea
+          id="scan-input"
+          name="content"
+          class="scan-form__textarea"
+          [class.scan-form__textarea--error]="isOverLimit()"
+          placeholder="Paste an SMS, email, social media message, or job offer you want to analyze…"
+          [maxLength]="maxLength()"
+          (ngModelChange)="onContentInput($event)"
+          [ngModel]="content()"
+          rows="6"
+          aria-describedby="char-count"
+          [attr.aria-invalid]="isOverLimit()"
+        ></textarea>
+      } @else {
+        <label for="scan-input" class="scan-form__label">
+          Enter a URL to assess
+        </label>
+        <input
+          id="scan-input"
+          name="content"
+          type="text"
+          class="scan-form__input"
+          [class.scan-form__input--error]="isOverLimit()"
+          placeholder="example-suspicious-site.com"
+          [maxLength]="maxLength()"
+          (ngModelChange)="onContentInput($event)"
+          [ngModel]="content()"
+          aria-describedby="char-count url-warning"
+          [attr.aria-invalid]="isOverLimit()"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <p id="url-warning" class="scan-form__warning">
+          <app-icon [data]="alertTriangleIcon" aria-hidden="true" />
+          Do not click or visit a suspicious URL to test it. Type or paste it here instead.
+        </p>
+      }
+
+      <div class="scan-form__meta" id="char-count">
+        <span class="scan-form__count" [class.scan-form__count--over]="isOverLimit()">
+          {{ charCount() }} / {{ maxLength() }}
+        </span>
+      </div>
+    </div>
+
+    <div class="scan-form__actions">
+      <button type="submit" class="btn btn-primary scan-form__submit" [disabled]="!canScan()">
+        @if (status() === 'loading') {
+          <span class="scan-form__spinner" aria-hidden="true"></span>
+          Analyzing…
+        } @else {
+          <app-icon [data]="scanSearchIcon" aria-hidden="true" />
+          Scan for risk
+        }
+      </button>
+      @if (content().length > 0 && status() !== 'loading') {
+        <button type="button" class="btn btn-ghost" (click)="reset()">
+          <app-icon [data]="rotateIcon" aria-hidden="true" />
+          Clear
+        </button>
+      }
+    </div>
+  </form>
+</section>
+
+<!-- Loading state -->
+@if (status() === 'loading') {
+  <section class="scan-results card animate-fade-in" aria-live="polite" aria-busy="true">
+    <div class="scan-loading">
+      <div class="scan-loading__skeleton scan-loading__skeleton--gauge"></div>
+      <div class="scan-loading__skeleton scan-loading__skeleton--line"></div>
+      <div class="scan-loading__skeleton scan-loading__skeleton--line"></div>
+      <div class="scan-loading__skeleton scan-loading__skeleton--line scan-loading__skeleton--short"></div>
+    </div>
+  </section>
+}
+
+<!-- Error state -->
+@if (status() === 'error') {
+  <section class="scan-results card animate-fade-in" role="alert">
+    <div class="scan-error">
+      <div class="scan-error__icon">
+        <app-icon [data]="shieldAlertIcon" aria-hidden="true" />
+      </div>
+      <h3 class="scan-error__title">Scan could not be completed</h3>
+      <p class="scan-error__message">{{ errorMessage() }}</p>
+      <button class="btn btn-secondary" (click)="reset()">
+        <app-icon [data]="rotateIcon" aria-hidden="true" />
+        Try again
+      </button>
+    </div>
+  </section>
+}
+
+<!-- Results -->
+@if (status() === 'success' && result(); as res) {
+  <section class="scan-results card animate-fade-in-up" aria-live="polite">
+    <div class="scan-results__header">
+      <div class="scan-results__heading">
+        <h3>Scan results</h3>
+        <app-risk-badge [level]="res.riskLevel" />
+      </div>
+      @if (isMock) {
+        <span class="scan-results__demo">Demo result — illustrative</span>
+      }
+    </div>
+
+    <!-- Score gauge -->
+    <div class="scan-results__score">
+      <app-risk-score [score]="res.riskScore" />
+    </div>
+
+    <!-- Findings -->
+    <div class="scan-results__section">
+      <h4 class="scan-results__section-title">
+        Warning signs detected
+        <span class="scan-results__count">{{ res.findings.length }}</span>
+      </h4>
+      @if (res.findings.length === 0) {
+        <p class="scan-results__no-findings">No specific warning signs were identified by the heuristic rules.</p>
+      } @else {
+        <div class="scan-results__findings">
+          @for (finding of res.findings; track finding.ruleCode) {
+            <app-finding-card [finding]="finding" />
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Recommendation -->
+    <div class="scan-results__recommendation">
+      <div class="scan-results__rec-icon">
+        <app-icon [data]="lightbulbIcon" aria-hidden="true" />
+      </div>
+      <div>
+        <h4 class="scan-results__rec-title">Recommended next steps</h4>
+        <p class="scan-results__rec-text">{{ res.recommendation }}</p>
+      </div>
+    </div>
+
+    <!-- Disclaimer -->
+    <app-disclaimer>
+      This result is based on heuristic pattern analysis, not a definitive security scan.
+      A low-risk score does not prove that a message or URL is safe. Always verify independently.
+    </app-disclaimer>
+
+    <!-- Actions -->
+    <div class="scan-results__actions">
+      <button class="btn btn-primary" (click)="reset()">
+        <app-icon [data]="rotateIcon" aria-hidden="true" />
+        Scan another
+      </button>
+      <a routerLink="/history" class="btn btn-secondary">
+        View history
+        <app-icon [data]="arrowRightIcon" aria-hidden="true" />
+      </a>
+    </div>
+  </section>
+}
+
+<!-- Idle hint -->
+@if (status() === 'idle') {
+  <div class="scan-hint card animate-fade-in">
+    <div class="scan-hint__icon">
+      <app-icon [data]="lockIcon" aria-hidden="true" />
+    </div>
+    <div>
+      <h4 class="scan-hint__title">Your privacy is protected</h4>
+      <p class="scan-hint__text">
+        ScamShield analyzes messages and URLs using local heuristic rules. Submitted content is never
+        sent to third-party services and original text is not stored in your browser by default.
+      </p>
+    </div>
+  </div>
+}

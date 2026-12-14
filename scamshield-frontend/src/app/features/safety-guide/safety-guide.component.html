@@ -1,0 +1,58 @@
+<app-page-header
+  title="Safety guide"
+  subtitle="Practical, plain-language guidance for spotting and avoiding common scams."
+/>
+
+<div class="guide-grid">
+  @for (section of sections; track section.id) {
+    <section class="guide-card card" [id]="section.id">
+      <div class="guide-card__header">
+        <div class="guide-card__icon">
+          <app-icon [data]="section.icon" aria-hidden="true" />
+        </div>
+        <h3 class="guide-card__title">{{ section.title }}</h3>
+      </div>
+
+      <p class="guide-card__desc">{{ section.description }}</p>
+
+      <div class="guide-card__examples">
+        <h4 class="guide-card__subheading">What it can look like</h4>
+        <ul class="guide-card__list">
+          @for (example of section.examples; track example) {
+            <li class="guide-card__example">
+              <span class="guide-card__quote">{{ example }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="guide-card__tips">
+        <h4 class="guide-card__subheading">How to protect yourself</h4>
+        <ul class="guide-card__list guide-card__list--tips">
+          @for (tip of section.tips; track tip) {
+            <li class="guide-card__tip">{{ tip }}</li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+</div>
+
+<!-- CTA -->
+<section class="guide-cta card">
+  <div class="guide-cta__content">
+    <h3 class="guide-cta__title">Encounter something suspicious?</h3>
+    <p class="guide-cta__text">
+      Run it through ScamShield to see which warning signs it triggers and what to do next.
+    </p>
+  </div>
+  <a routerLink="/scan" class="btn btn-primary guide-cta__btn">
+    <app-icon [data]="scanIcon" aria-hidden="true" />
+    Scan it now
+  </a>
+</section>
+
+<app-disclaimer>
+  This guide provides general safety awareness, not legal or professional security advice.
+  Always report scams to your local cybercrime authority or consumer protection agency.
+</app-disclaimer>

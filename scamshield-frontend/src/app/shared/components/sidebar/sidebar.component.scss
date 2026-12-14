@@ -1,0 +1,104 @@
+@use 'theme' as *;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: $color-bg-elevated;
+  border-right: 1px solid $color-border-subtle;
+  padding: $space-3 $space-2;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-1 $space-1 $space-3;
+    border-bottom: 1px solid $color-border-subtle;
+    margin-bottom: $space-2;
+  }
+
+  &__logo {
+    color: $color-primary;
+    flex-shrink: 0;
+  }
+
+  &__brand {
+    font-size: $fs-lg;
+    font-weight: $fw-bold;
+    color: $color-text-primary;
+    letter-spacing: -0.02em;
+  }
+
+  &__nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-1 $space-2;
+    border-radius: $radius-md;
+    color: $color-text-secondary;
+    font-size: $fs-sm;
+    font-weight: $fw-medium;
+    transition: all $transition-fast;
+    min-height: 44px;
+
+    &:hover {
+      background: $color-surface;
+      color: $color-text-primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: -2px;
+    }
+
+    &--active {
+      background: $color-primary-soft;
+      color: $color-primary;
+
+      &:hover {
+        background: $color-primary-soft;
+        color: $color-primary;
+      }
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  &__footer {
+    border-top: 1px solid $color-border-subtle;
+    padding-top: $space-2;
+  }
+
+  &__version {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-1;
+  }
+
+  &__version-label {
+    font-size: $fs-xs;
+    color: $color-text-muted;
+  }
+
+  &__version-value {
+    font-size: $fs-xs;
+    color: $color-text-secondary;
+    font-family: $font-mono;
+  }
+
+  &__disclaimer {
+    font-size: $fs-xs;
+    color: $color-text-muted;
+    line-height: $lh-body;
+  }
+}

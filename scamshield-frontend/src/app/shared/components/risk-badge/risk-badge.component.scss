@@ -1,0 +1,36 @@
+@use 'theme' as *;
+
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: $radius-full;
+  font-size: $fs-xs;
+  font-weight: $fw-semibold;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--badge-color) 15%, transparent);
+  color: var(--badge-color);
+  border: 1px solid color-mix(in srgb, var(--badge-color) 30%, transparent);
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--badge-color);
+  }
+
+  &--low {
+    --badge-color: #{$risk-low};
+  }
+  &--medium {
+    --badge-color: #{$risk-medium};
+  }
+  &--high {
+    --badge-color: #{$risk-high};
+  }
+  &--very_high {
+    --badge-color: #{$risk-very-high};
+  }
+}

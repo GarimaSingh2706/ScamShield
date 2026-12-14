@@ -1,0 +1,107 @@
+<div class="scan-details">
+  <a routerLink="/history" class="scan-details__back">
+    <app-icon [data]="arrowLeftIcon" aria-hidden="true" />
+    Back to history
+  </a>
+
+  @if (loading()) {
+    <div class="card">
+      <app-loading-state message="Loading scan details…" />
+    </div>
+  } @else if (error()) {
+    <div class="card">
+      <app-error-state
+        title="Scan not found"
+        [message]="errorMessage()"
+      >
+      </app-error-state>
+      <div class="scan-details__error-actions">
+        <a routerLink="/history" class="btn btn-secondary">
+          Back to history
+        </a>
+        <a routerLink="/scan" class="btn btn-primary">
+          Run a new scan
+        </a>
+      </div>
+    </div>
+  } @else if (scan(); as s) {
+    <div class="scan-details__content animate-fade-in-up">
+      <!-- Metadata -->
+      <div class="scan-details__meta card">
+        <div class="scan-details__meta-item">
+          <app-icon [data]="clockIcon" aria-hidden="true" />
+          <div>
+            <span class="scan-details__meta-label">Scanned</span>
+            <span class="scan-details__meta-value">{{ s.scannedAt | date: 'medium' }}</span>
+          </div>
+        </div>
+        <div class="scan-details__meta-item">
+          <app-icon [data]="fileTextIcon" aria-hidden="true" />
+          <div>
+            <span class="scan-details__meta-label">Scan ID</span>
+            <span class="scan-details__meta-value scan-details__meta-id">{{ s.scanId }}</span>
+          </div>
+        </div>
+        <div class="scan-details__meta-item">
+          <div class="scan-details__meta-badge">
+            <app-risk-badge [level]="s.riskLevel" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Score -->
+      <section class="card scan-details__score-card">
+        <h3 class="scan-details__section-title">Risk assessment</h3>
+        <app-risk-score [score]="s.riskScore" />
+        @if (isMock) {
+          <p class="scan-details__demo-label">Demo result — illustrative, not a real security scan</p>
+        }
+      </section>
+
+      <!-- Findings -->
+      <section class="card">
+        <h3 class="scan-details__section-title">
+          Warning signs
+          <span class="scan-details__count">{{ s.findings.length }}</span>
+        </h3>
+        @if (s.findings.length === 0) {
+          <p class="scan-details__no-findings">No specific warning signs were identified.</p>
+        } @else {
+          <div class="scan-details__findings">
+            @for (finding of s.findings; track finding.ruleCode) {
+              <app-finding-card [finding]="finding" />
+            }
+          </div>
+        }
+      </section>
+
+      <!-- Recommendation -->
+      <section class="card scan-details__recommendation">
+        <div class="scan-details__rec-header">
+          <div class="scan-details__rec-icon">
+            <app-icon [data]="lightbulbIcon" aria-hidden="true" />
+          </div>
+          <h3 class="scan-details__section-title">Recommended next steps</h3>
+        </div>
+        <p class="scan-details__rec-text">{{ s.recommendation }}</p>
+      </section>
+
+      <!-- Disclaimer -->
+      <app-disclaimer>
+        This scan result is based on heuristic pattern analysis and does not constitute a definitive security assessment.
+        A low-risk score does not prove that a message or URL is safe.
+      </app-disclaimer>
+
+      <!-- Actions -->
+      <div class="scan-details__actions">
+        <a routerLink="/history" class="btn btn-secondary">
+          <app-icon [data]="arrowLeftIcon" aria-hidden="true" />
+          Back to history
+        </a>
+        <a routerLink="/scan" class="btn btn-primary">
+          Run another scan
+        </a>
+      </div>
+    </div>
+  }
+</div>
