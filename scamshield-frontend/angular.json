@@ -1,3 +1,4 @@
+
 {
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "cli": {
@@ -17,6 +18,12 @@
               "sourceMap": true
             },
             "production": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ],
               "extractLicenses": true,
               "namedChunks": false,
               "optimization": true,
@@ -24,6 +31,7 @@
               "sourceMap": false
             }
           },
+          "defaultConfiguration": "production",
           "options": {
             "assets": [],
             "index": "src/index.html",
@@ -31,10 +39,14 @@
             "outputPath": "dist/demo",
             "polyfills": [],
             "scripts": [],
-            "styles": ["src/global_styles.scss"],
+            "styles": [
+              "src/global_styles.scss"
+            ],
             "tsConfig": "tsconfig.app.json",
             "stylePreprocessorOptions": {
-              "includePaths": ["src/styles"]
+              "includePaths": [
+                "src/styles"
+              ]
             }
           }
         },
